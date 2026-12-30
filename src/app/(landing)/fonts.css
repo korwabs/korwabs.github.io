@@ -1,0 +1,46 @@
+/* 글꼴은 두 벌이다. 문구에 쓰인 글자만 담은 작은 파일을 먼저 쓰고,
+   거기 없는 글자가 나올 때만 전체 파일을 받는다 */
+@font-face {
+  font-family: "Wanted Sans";
+  src: url(/landing/WantedSansVariable.woff2) format("woff2");
+  font-weight: 400 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Wanted Sans";
+  src: url(/landing/WantedSans-landing.woff2) format("woff2");
+  font-weight: 400 1000;
+  font-display: swap;
+  unicode-range: U+20-7e, U+b7, U+2013, U+2019, U+201c-201d, U+ac00-ac01, U+ac04, U+ac11-ac12, U+ac15,
+    U+ac19, U+ac1c-ac1d, U+ac70, U+ac74, U+ac78, U+ac80, U+ac83, U+ac8c, U+aca8-aca9, U+acb0, U+acb8,
+    U+acbc-acbd, U+acc1, U+acc4, U+ace0, U+acf3, U+acf5, U+acfc, U+ad00, U+ad11, U+ad50, U+ad6c-ad6d,
+    U+ad8c, U+addc, U+adf8, U+adfc, U+ae00, U+ae08, U+ae30, U+ae38, U+ae41, U+ae4c, U+aed8, U+afc9, U+b00c,
+    U+b05d, U+b07c, U+b098, U+b09c, U+b0a8-b0a9, U+b0ad-b0ae, U+b0b4, U+b0b8, U+b0c5, U+b108, U+b118,
+    U+b11b, U+b123-b124, U+b144, U+b178-b179, U+b18d, U+b204, U+b20c, U+b220, U+b274, U+b294, U+b2a5,
+    U+b2c8, U+b2d9, U+b2e4, U+b2e8, U+b2eb-b2ec, U+b2f4-b2f5, U+b2f9, U+b300, U+b354, U+b358, U+b370,
+    U+b378, U+b381, U+b3c4-b3c5, U+b3cc, U+b3d5, U+b3d9, U+b418, U+b41c, U+b420, U+b428-b429, U+b450,
+    U+b454, U+b461, U+b4a4, U+b4dc, U+b4e0, U+b4e3-b4e4, U+b4ed, U+b4f1, U+b514, U+b530, U+b54c, U+b6f0,
+    U+b73b, U+b77c, U+b78c, U+b798, U+b7c9, U+b7ec, U+b7fc, U+b824-b825, U+b828, U+b838, U+b840,
+    U+b85c-b85d, U+b860, U+b8cc, U+b8e8, U+b8f9, U+b904, U+b958, U+b974, U+b978, U+b97c, U+b984, U+b987,
+    U+b9ac, U+b9b0, U+b9bc-b9bd, U+b9c8-b9c9, U+b9cc, U+b9d0, U+b9de, U+b9e1, U+ba3c, U+ba40, U+ba48,
+    U+ba54, U+ba58, U+ba70, U+ba74, U+ba85, U+ba87, U+baa8-baa9, U+bab8, U+babb, U+bb34, U+bb38,
+    U+bb3b-bb3c, U+bbf8, U+bc14-bc15, U+bc18, U+bc1b-bc1c, U+bc29, U+bc30-bc31, U+bc84, U+bc88, U+bc8c,
+    U+bc95, U+bc97, U+bca0, U+bcc4, U+bcf4-bcf5, U+bcf8, U+bcfc, U+bd05, U+bd07, U+bd80, U+bd84, U+bd88,
+    U+be0c, U+be44, U+c0ac, U+c0b0, U+c0b4, U+c0c1, U+c0dd, U+c11c-c11e, U+c120, U+c124, U+c12f, U+c131,
+    U+c138, U+c13c, U+c149, U+c158, U+c18c-c18d, U+c190, U+c194, U+c1a1, U+c218-c219, U+c21c, U+c220,
+    U+c2a4, U+c2b5, U+c2b9, U+c2dc-c2dd, U+c2e4, U+c2f6, U+c313, U+c37c, U+c4f0, U+c4f8, U+c501, U+c544,
+    U+c548, U+c54a, U+c54c, U+c558, U+c55e, U+c561, U+c571, U+c57c-c57d, U+c591, U+c5b4, U+c5bc,
+    U+c5c5-c5c8, U+c5d0, U+c5d4, U+c5ec-c5ed, U+c5f0, U+c5f4, U+c601, U+c608, U+c624, U+c628, U+c62c,
+    U+c62e, U+c640, U+c644, U+c651, U+c654, U+c678, U+c694, U+c6a9, U+c6b0, U+c6b4, U+c6b8, U+c6cc, U+c6d0,
+    U+c6d4, U+c6e0, U+c6e8, U+c704, U+c720-c721, U+c728, U+c735, U+c73c, U+c740, U+c744, U+c74c, U+c758,
+    U+c774-c775, U+c778, U+c77c, U+c784-c785, U+c788, U+c790-c791, U+c794, U+c7a1, U+c7a5, U+c7ac,
+    U+c800-c801, U+c804, U+c808, U+c811, U+c815, U+c81c-c81d, U+c838, U+c870-c871, U+c885, U+c88b-c88c,
+    U+c8fc, U+c900, U+c904, U+c90d, U+c911, U+c99d, U+c9c0-c9c1, U+c9c4, U+c9c8, U+c9d1, U+c9dc,
+    U+cc28-cc29, U+cc38, U+cc3e, U+cc45, U+cc98, U+cc9c, U+ccab, U+ccad, U+ccb4, U+ccd0, U+cd08, U+cd5c,
+    U+cd94-cd95, U+cd9c, U+cda9, U+cdb0, U+ce58-ce59, U+ce78, U+cea0, U+cee8, U+cef4, U+cf00, U+cf54,
+    U+cfe0, U+d070, U+d0a4, U+d0ac, U+d0b5, U+d0c4, U+d0c8, U+d0dc-d0dd, U+d130, U+d138, U+d14c-d14d,
+    U+d15c, U+d1b5, U+d22c, U+d2b8, U+d2f0-d2f1, U+d300, U+d305, U+d30c, U+d310, U+d37c, U+d398, U+d3b4,
+    U+d3bc, U+d3ec, U+d3f0, U+d3f4, U+d45c, U+d478, U+d480, U+d488, U+d504, U+d53c, U+d544, U+d558-d559,
+    U+d55c, U+d560, U+d568-d569, U+d56d, U+d574, U+d588-d589, U+d5a5, U+d5d8, U+d604, U+d611, U+d615,
+    U+d638, U+d648, U+d654-d655, U+d658, U+d68c-d68d, U+d734, U+d769;
+}

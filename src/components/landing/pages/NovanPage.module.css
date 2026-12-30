@@ -1,0 +1,75 @@
+.scene {
+  height: 248vh;
+}
+
+.words {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: var(--pad);
+  display: grid;
+  gap: 20px;
+  width: min(39vw, 600px);
+  transform: translateY(-50%);
+}
+
+.words h1 {
+  font-size: var(--t-scene);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.words p {
+  font-size: var(--t-sub);
+  font-weight: var(--w-label);
+  letter-spacing: -0.025em;
+  line-height: 1.42;
+}
+
+/* 영상은 다른 증거와 같은 오른쪽 축에 서고, 단추와 꼬리표는 왼쪽 아래에서 짝을 이룬다 */
+.film {
+  align-items: end;
+}
+
+.film video {
+  grid-column: 2;
+}
+
+.film figcaption {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.vision {
+  margin-top: var(--space);
+  padding: clamp(72px, 7.4vw, 130px) var(--pad) var(--shore);
+  background: var(--cel);
+}
+
+.diary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+}
+
+.diary > span:last-child {
+  color: var(--gla);
+  font-size: var(--t-small);
+  font-weight: var(--w-label);
+  letter-spacing: 0;
+}
+
+@media (max-width: 900px) and (min-height: 501px), (max-aspect-ratio: 11/10) {
+  .words {
+    top: 84px;
+    left: var(--pad);
+    width: auto;
+    gap: 14px;
+    transform: none;
+  }
+
+  .film video, .film figcaption {
+    grid-area: auto;
+  }
+}

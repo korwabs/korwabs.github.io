@@ -2,6 +2,17 @@
 const VERTEX =
   "#version 300 es\nin vec2 a;out vec2 p;void main(){p=a*.5+.5;gl_Position=vec4(a,0.,1.);}";
 
+/** 판을 연다. 브라우저가 열어 둘 수 있는 판의 수에는 한도가 있다.
+    페이지를 떠날 때 돌려주지 않으면 몇 번 오간 뒤 첫 화면이 검게 나온다 */
+export function openContext(canvas: HTMLCanvasElement, signal: AbortSignal, attributes: WebGLContextAttributes) {
+  const gl = canvas.getContext("webgl2", attributes);
+  if (gl) {
+    const release = () => gl.getExtension("WEBGL_lose_context")?.loseContext();
+    signal.addEventListener("abort", release, { once: true });
+  }
+  return gl;
+}
+
 export interface Plate {
   gl: WebGL2RenderingContext;
   u: (name: string) => WebGLUniformLocation | null;

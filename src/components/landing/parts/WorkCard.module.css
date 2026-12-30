@@ -1,0 +1,65 @@
+.card {
+  display: block;
+  text-decoration: none;
+}
+
+.picture {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: var(--dk);
+}
+
+.picture img {
+  width: 100%;
+  height: auto;
+}
+
+/* 같은 그림을 한 번 더 겹쳐 수면 아래만 남긴다. 그림의 수면은 위에서 76.5% 자리다 */
+.picture .water {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(76.5% 0 0);
+  transform-origin: 50% 76.5%;
+  visibility: hidden;
+}
+
+.card h3 {
+  margin-top: 14px;
+}
+
+.card p {
+  color: var(--soft);
+  line-height: 1.55;
+}
+
+.card .client {
+  font-size: var(--t-small);
+}
+
+/* 손을 올리면 물에 비친 화면이 한 번 일렁인다. 아홉 장이 모두 같다 */
+.card:hover .water, .card:focus-visible .water {
+  visibility: visible;
+  animation: sway 1.5s cubic-bezier(0.35, 0, 0.3, 1);
+}
+
+.card:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+@keyframes sway {
+  20% {
+    transform: scaleY(1.13) skewX(1.4deg);
+  }
+
+  46% {
+    transform: scaleY(0.94) skewX(-0.9deg);
+  }
+
+  72% {
+    transform: scaleY(1.04) skewX(0.4deg);
+  }
+}

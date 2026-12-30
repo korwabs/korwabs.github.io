@@ -1,0 +1,17 @@
+/* 글을 끌어올린 만큼이 구역 밖으로 새지 않게 여백을 안에 가둔다 */
+.end {
+  display: flow-root;
+}
+
+/* 글을 물가 가까이 끌어올려 화면의 절반 남짓만 쓴다 */
+.closing {
+  position: relative;
+  z-index: 4;
+  margin-top: -8vh;
+  padding: 0 var(--pad) clamp(56px, 5.6vw, 96px);
+}
+
+.next {
+  display: grid;
+  gap: 24px;
+}

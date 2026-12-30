@@ -1,0 +1,78 @@
+.replay {
+  padding: clamp(20px, 2vw, 32px);
+  background: #fff;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: var(--w-title);
+}
+
+.head > div {
+  display: flex;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--cel);
+}
+
+.head button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  font-weight: var(--w-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.head button[aria-pressed="true"] {
+  background: var(--deep);
+  color: #fff;
+}
+
+.past {
+  margin-top: 20px;
+  color: var(--soft);
+}
+
+/* 지난 판단 열셋. 기준을 바꾸면 하나씩 다시 살피고, 달라지는 것만 붉어진다 */
+.dots {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: clamp(4px, 0.5vw, 9px);
+  margin: 12px 0 20px;
+}
+
+.dots i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gla);
+  transition: background 0.3s, transform 0.5s;
+}
+
+.replay[data-trial] .dots i {
+  animation: recheck 0.6s calc(var(--i) * 60ms) both;
+}
+
+.replay[data-trial] .dots i:first-child {
+  background: var(--stop);
+  transform: scale(1.18);
+}
+
+@keyframes recheck {
+  45% {
+    opacity: 0.25;
+  }
+}
+
+.result b {
+  display: block;
+}
+
+.result > span {
+  color: var(--soft);
+}

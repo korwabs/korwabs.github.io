@@ -2,26 +2,28 @@
    light: 자기색 물이 어두운 장면 위로, dark: 짙은 물이 밝은 면 위로.
    그리는 판은 하나를 나눠 쓴다. 빛은 점마다 계산한다:
    잔물결의 기울기, 비스듬히 볼수록 강해지는 반사, 깊어질수록 짙어지는 색, 물가의 얇은 막 */
-import { createPlate, createTexture, onResize, onRestore, type Plate } from "./gl";
+import { createPlate, createTexture, onResize, onRestore, openContext, type Plate } from "./gl";
 import { clamp, type Vec3 } from "./math";
 
 const FRAGMENT = `#version 300 es
 precision highp float; in vec2 p; out vec4 o; uniform vec2 S; uniform float t, y0, th, dk; uniform sampler2D D; uniform vec3 body, top, deepc, sky, shade;
 vec2 smp(float x){ float k=clamp(x,0.,1.)*149.; float i=floor(k),f=k-i; vec2 a=texelFetch(D,ivec2(max(i-1.,0.),0),0).xy,b=texelFetch(D,ivec2(i,0),0).xy,c=texelFetch(D,ivec2(min(i+1.,149.),0),0).xy,d=texelFetch(D,ivec2(min(i+2.,149.),0),0).xy; return .5*(2.*b+(c-a)*f+(2.*a-5.*b+4.*c-d)*f*f+(3.*b-a-3.*c+d)*f*f*f); }
 float hs(vec2 q){ return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453); }
+/* 자기색 물 뒤에는 늘 어두운 장면이 있다. 바탕색만 섞고 막아서, 물에 잠긴 글자가 비치지 않게 한다 */
+vec4 lay(vec3 w,float al){ return dk>.5?vec4(w*al,al):vec4(mix(vec3(.043,.149,.161),w,al),1.); }
 vec3 ns(vec2 q){ vec2 i=floor(q),f=fract(q),u=f*f*f*(f*(f*6.-15.)+10.),d=30.*f*f*(f*(f-2.)+1.); float a=hs(i),b=hs(i+vec2(1,0)),c=hs(i+vec2(0,1)),e=hs(i+vec2(1,1)); return vec3(a+(b-a)*u.x+(c-a)*u.y+(a-b-c+e)*u.x*u.y, d*(vec2(b-a,c-a)+(a-b-c+e)*u.yx)); }
 void main(){ float x=p.x*S.x,y=(1.-p.y)*S.y; vec2 h=smp(p.x),hr=smp(p.x+6./S.x),hl=smp(p.x-6./S.x); float yf=y0+h.x, yb=y0-th+h.y*.6, sf=(hr.x-hl.x)/12., sb=(hr.y-hl.y)/12.*.6;
   vec4 c=vec4(0.);
   float ab=smoothstep(-.7,.7,y-min(yb,yf));
   if(y<yf+1.5 && yf>yb){ float a=clamp((y-yb)/max(yf-yb,1.),0.,1.); float z=1./(.16+a*.84); /* 멀수록 촘촘하게 */ vec2 q=vec2((x-S.x*.5)*z*.0075,z*7.5);
     vec3 n1=ns(q*vec2(.55,1.)+vec2(t*.10,-t*.34)),n2=ns(q*vec2(1.3,1.9)+vec2(-t*.17,-t*.42)+9.),n3=ns(q*vec2(2.9,3.6)+vec2(t*.23,-t*.5)+31.); vec2 g=(n1.yz*.50+n2.yz*.30+n3.yz*.14)*mix(.13,1.,a); g.x+=mix(sb,sf,a)*2.2;
-    vec3 n=normalize(vec3(-g.x*.34,1.,-g.y*.26)),v=normalize(vec3((p.x-.5)*.9,-(.20+.34*a),1.)); vec3 r=reflect(v,n); float fr=.06+.94*pow(1.-clamp(dot(n,-v),0.,1.),2.6);
+    vec3 n=normalize(vec3(-g.x*.34,1.,-g.y*.26)),v=normalize(vec3((p.x-.5)*.9*min(1.,S.x/1100.),-(.20+.34*a),1.)); /* 좁은 화면은 그만큼 좁은 각도만 본다. 반사된 빛이 뚝 끊기지 않는다 */ vec3 r=reflect(v,n); float fr=.06+.94*pow(1.-clamp(dot(n,-v),0.,1.),2.6);
     float up=clamp(r.y,0.,1.); vec3 env=mix(shade,sky,smoothstep(.10,.66,up)); env+=sky*.8*smoothstep(.93,.995,dot(normalize(r),normalize(vec3(-.30,.46,.84)))); /* 창에서 드는 빛 */
-    vec3 in_=mix(deepc,top,.32+.5*a+g.y*.10); vec3 s=mix(in_,env,clamp(fr*1.25,0.,1.)); float al=mix(.90,.97,a); c=vec4(s*al,al)*ab; }
+    vec3 in_=mix(deepc,top,.32+.5*a+g.y*.10); vec3 s=mix(in_,env,clamp(fr*1.25,0.,1.)); c=lay(s,mix(.90,.97,a))*ab; }
   float fa=smoothstep(-.7,.7,y-yf);
-  if(fa>0.){ float d=y-yf, k=1.-exp(-d/(S.y*.16)); vec3 w=mix(top,body,smoothstep(0.,1.,k)); /* 물속으로 드는 빛줄기 */ float ry=ns(vec2(x*.010+d*.004-t*.12,t*.16)).x*ns(vec2(x*.021+d*.007+t*.08,3.+t*.11)).x; w+=(sky-w)*smoothstep(.26,.62,ry)*.42*exp(-d/(S.y*.17));
+  if(fa>0.){ float d=y-yf, k=1.-exp(-d/(S.y*.16)); vec3 w=mix(top,body,smoothstep(0.,1.,k)); /* 물속으로 드는 빛줄기 */ float ry=ns(vec2(x*.010+d*.004-t*.12,t*.16)).x*ns(vec2(x*.021+d*.007+t*.08,3.+t*.11)).x; w+=(sky-w)*smoothstep(.26,.62,ry)*.42*exp(-d/(S.y*.17))*smoothstep(1.,.7,y/S.y); /* 판의 아래 끝에서는 남김없이 잦아든다 */
     /* 유리에 붙은 물가의 막: 밝은 선, 바로 아래 어두운 선 */ float rim=exp(-pow((d-1.4)/1.3,2.)), dl=exp(-pow((d-6.)/3.4,2.)); w=mix(w,deepc,dl*mix(.30,.45,dk)); w=mix(w,sky,rim*(.75+.25*clamp(-sf*4.,-1.,1.)));
-    float al=mix(.90,1.,smoothstep(0.,S.y*.30,d)); c=mix(c,vec4(w*al,al)+c*(1.-al),fa); }
+    vec4 l=lay(w,mix(.90,1.,smoothstep(0.,S.y*.30,d))); c=mix(c,l+c*(1.-l.a),fa); }
   o=c; }`;
 
 export type SurfaceKind = "light" | "dark";
@@ -40,7 +42,7 @@ export type SharedPlate = { canvas: HTMLCanvasElement; plate: Plate } | null;
 /** 모든 수면이 나눠 쓰는 판. 수면마다 만들면 휴대폰의 그래픽 판 개수 한도에 걸린다 */
 export function createSharedPlate(signal: AbortSignal): SharedPlate {
   const canvas = document.createElement("canvas");
-  const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false });
+  const gl = openContext(canvas, signal, { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) return null;
   const build = () => {
     const plate = createPlate(gl, FRAGMENT);

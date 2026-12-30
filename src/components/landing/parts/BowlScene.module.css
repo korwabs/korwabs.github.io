@@ -1,0 +1,44 @@
+.words {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: var(--pad);
+  display: grid;
+  justify-items: start;
+  gap: 28px;
+  width: min(44vw, 700px);
+  transform: translateY(-50%);
+}
+
+.address {
+  position: relative;
+  font-size: var(--t-sub);
+  font-weight: var(--w-title);
+  letter-spacing: -0.025em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+/* 손가락으로 누르기 쉽게 누르는 자리를 넓힌다 */
+.address::after {
+  position: absolute;
+  inset: -8px;
+  content: "";
+}
+
+@media (max-height: 500px) and (min-aspect-ratio: 11/10) {
+  .words {
+    top: calc(50% + 22px);
+    gap: 14px;
+  }
+}
+
+@media (max-width: 900px) and (min-height: 501px), (max-aspect-ratio: 11/10) {
+  .words {
+    top: 92px;
+    right: var(--pad);
+    width: auto;
+    gap: 18px;
+    transform: none;
+  }
+}

@@ -1,27 +1,59 @@
-/* 랜딩 문구. 구역마다 머리에 남을 한 가지만 적는다.
+/* 사이트의 모든 문구. 화면마다 머리에 남을 한 가지만 적는다.
    줄바꿈 약속: \n 은 문장이나 절이 끝나 반드시 바뀌는 곳, | 는 좁으면 바뀌어도 되는 의미 단위의 경계(Phrase.tsx가 그린다)
    영어는 Copy 형을 따르므로 한국어에만 있는 문구가 생기면 빌드가 멈춘다.
    글꼴은 여기 쓰인 글자만 담은 작은 파일을 먼저 쓴다. 새 글자는 전체 글꼴에서 가져온다(landing.css) */
 export type Lang = "ko" | "en";
 
 const ko = {
+  /* 브라우저 탭과 검색, 공유에 쓰는 제목과 설명 */
+  meta: {
+    home: {
+      title: "WABS | With AI, Be Sustainable",
+      description:
+        "AX(AI 전환) 전문기업 왑스는 제조 현장의 AI를 만들고, 자라나는 지능을 연구합니다. 회사 규칙대로 일하는 AI, WABSTOA.",
+    },
+    wabstoa: {
+      title: "WABSTOA | WABS",
+      description: "회사 규칙대로 일하는 AI, WABSTOA. AI가 실행하기 전에, 회사의 규칙이 먼저 판정합니다.",
+    },
+    novan: {
+      title: "Novan | WABS",
+      description: "사람 곁에서 배우며 함께 자라는 디지털 지능, Novan을 연구합니다.",
+    },
+    work: {
+      title: "해 온 일 | WABS",
+      description: "WABS의 자체 솔루션과 WABS 구성원이 수행한 프로젝트입니다.",
+    },
+    company: {
+      title: "회사 | WABS",
+      description: "가장 작은 팀이 가장 어려운 문제를 푸는, AI 네이티브 컴퍼니의 기준이 된다.",
+    },
+    contact: {
+      title: "문의 | WABS",
+      description: "함께 풀고 싶은 문제를 들려주세요. 실증 현장과 연구 협력, 맡길 수 있는 일을 안내합니다.",
+    },
+    lost: { title: "찾는 페이지가 없습니다 | WABS", description: "주소가 바뀌었거나 지워진 페이지입니다." },
+  },
   nav: {
     wabstoa: "WABSTOA",
     novan: "Novan",
-    way: "일하는 방식",
     work: "해 온 일",
     company: "회사",
     contact: "문의",
   },
+  menu: { skip: "본문으로 건너뛰기", name: "메뉴", open: "메뉴 열기", close: "메뉴 닫기" },
   loading: "장면을 불러오는 중",
   hero: {
     title: "With AI,\nBe Sustainable",
     lead: "AX(AI 전환) 전문기업 왑스는|제조 현장의 AI를 만들고,|자라나는 지능을 연구합니다.",
-    mission: ["개인의 일상부터", "기업과 ", "사회까지,", "AI와 함께", "지속가능하게."],
+    /* 줄마다, 물이 모이는 때에 맞춰 차례로 켜지는 토막. 토막은 두 언어 모두 다섯이다(engine/story.ts) */
+    mission: [["개인의 일상부터"], ["기업과 ", "사회까지,"], ["AI와 함께"], ["지속가능하게."]],
   },
+  home: { product: "제품", research: "연구", all: "전체 보기", about: "회사 소개", previous: "이전", next: "다음" },
   wabstoa: {
     title: "시키는 대로가 아니라,\n규칙대로",
     name: "회사 규칙대로 일하는 AI, WABSTOA",
+    line: "회사 규칙대로 일하는 AI",
     opening: "AI가 실행하기 전에,|회사의 규칙이 먼저 판정합니다.",
     steps: [
       { title: "작업지시를|투입하려고 합니다.", body: "3호조 농도 11.8 g/L.|기준은 12 g/L 이상입니다.", status: "" },
@@ -89,6 +121,7 @@ const ko = {
   novan: {
     title: "Novan",
     subtitle: "사람 곁에서 배우며\n함께 자라는|디지털 지능",
+    line: "사람 곁에서 배우며|함께 자라는 디지털 지능",
     difference: "더 큰 모델이 아니라,\n다른 종류의 지능",
     goals: "우리가 향하는 네 가지입니다.",
     kinds: ["경험으로 배우고", "목표를 스스로 찾고", "저마다 다르게 자라고", "작은 기기에 사는 지능"],
@@ -112,7 +145,6 @@ const ko = {
   },
   feedev: {
     title: "FEEDEV",
-    fullName: "피뎁, Feedback driven Development",
     body: "화면을 눌러|그 자리에 코멘트를 답니다.\n확정한 코멘트만|다음 버전에 들어갑니다.",
     release: "2027년 1~2월에|출시할 예정입니다.",
     caption: "동작 방식을 설명하려고|그린 화면입니다.\n직접 눌러 보세요.",
@@ -132,22 +164,112 @@ const ko = {
   work: {
     title: "해 온 일",
     lead: "WABS 구성원이|수행한 프로젝트입니다.",
-    more: "포트폴리오 전체 보기",
+    /* 묶음의 이름과 작업 하나에 붙는 이름. 영어는 단수와 복수가 다르다 */
+    groups: { own: "자체 솔루션", client: "수행한 프로젝트" },
+    kinds: { own: "자체 솔루션", client: "수행한 프로젝트" },
+    back: "해 온 일",
+    previous: "이전",
+    next: "다음",
+    services: "맡길 수 있는 일 보기",
     site: "사이트 열기",
-    onRequest: "비공개 전환,|별도 문의",
-    caption: "예시 데이터 화면",
-    products: [
-      { name: "CXP SaaS", body: "운송 목록을 올리면|경로와 탄소 배출량을|보고서로 정리합니다." },
-      { name: "DAGEN", body: "금융 개발에 쓸|진짜 같은 시험 데이터를|만듭니다." },
-    ],
-    projects: [
-      { name: "LUNA", body: "해외 마케터를 돕는|멀티에이전트", client: "글로벌 가전 기업", role: "설계 주도, 구현 참여" },
-      { name: "LAMDA", body: "질문에 보고서로 답하는|분석 에이전트", client: "LG CNS", role: "개발, 납품" },
-      { name: "Multi-AI Agent System", body: "말로 시키는|그룹웨어 업무", client: "", role: "" },
-      { name: "Harness Monitor", body: "사내 AI 기능을|찾고 조합하는 곳", client: "", role: "" },
-      { name: "ENMS", body: "공장 에너지를|3차원으로 살피는 화면", client: "", role: "" },
-      { name: "Meeting Assistant", body: "회의록|자동 작성", client: "", role: "" },
-    ],
+    onRequest: "비공개 전환, 별도 문의",
+    facts: { kind: "구분", client: "고객", role: "역할", period: "기간", state: "상태" },
+    captions: {
+      example: "예시 데이터 화면",
+      diagram: "구성도",
+      demo: "시연 화면의 일부",
+    },
+  },
+  /* 작업마다 한 줄(line)과 과제, 해결. 차례와 그림, 기간은 works.ts에 있다 */
+  works: {
+    cxp: {
+      name: "CXP SaaS",
+      line: "운송 경로의 탄소 배출량을|보고서로 정리합니다",
+      client: "",
+      role: "",
+      problem: "경로마다 탄소 배출량을 손으로 계산했습니다. 도로와 항공, 해상이 섞이면 구간별로 나누어 보기도 어려웠습니다.",
+      answer: "운송 목록(CSV)을 올리면 AI가 경로를 찾고 구간마다 배출량을 계산합니다. 3차원 지구본에서 살펴본 뒤 Excel이나 PDF 보고서로 내려받습니다.",
+      shots: ["3차원 지구본 위에 항공과 해상 운송 경로가 그려진 화면", "운송 수단별 거리와 비율을 정리한 보고서 화면"],
+    },
+    dagen: {
+      name: "DAGEN",
+      line: "금융 개발에 쓸|진짜 같은 시험 데이터를 만듭니다",
+      client: "",
+      role: "",
+      problem: "규제 때문에 실제 금융 데이터를 쓸 수 없습니다. 항목마다 따로 만든 데이터는 앞뒤가 맞지 않습니다.",
+      answer: "가상의 인물이 계좌를 열고, 넣고, 보내는 과정을 따라가며 만듭니다. 그래서 거래와 잔액의 앞뒤가 맞습니다. 데이터베이스 다섯 종류를 지원하고 네 가지 형식으로 내보냅니다.",
+      shots: ["한 사람의 거래 내역이 시간 순서로 이어진 합성 데이터 표"],
+    },
+    feedev: {
+      name: "FEEDEV",
+      line: "화면에 단 코멘트로|다음 버전을 정하는 도구",
+      client: "",
+      role: "",
+      problem: "",
+      answer: "",
+      shots: [],
+    },
+    luna: {
+      name: "LUNA",
+      line: "해외 마케터를 돕는|멀티에이전트",
+      client: "글로벌 가전 기업",
+      role: "설계 주도, 구현 참여",
+      problem: "쿠폰 하나를 등록할 때도 시스템 세 개를 차례로 다뤄야 했습니다. 설정이 복잡해 익숙한 몇 사람에게 기대고 있었습니다.",
+      answer: "이미 쓰던 Microsoft Teams 안에서 묻고 맡깁니다. 에이전트 다섯이 정책 안내와 설정 조회, 등록 단계를 나눠 돕습니다. 확인하지 못한 것은 확인 불가로 답합니다.",
+      shots: [],
+    },
+    lamda: {
+      name: "LAMDA",
+      line: "질문에 보고서로 답하는|분석 에이전트",
+      client: "LG CNS",
+      role: "개발, 납품",
+      problem: "쌓인 방문 데이터와 실제 사이트의 사용성을 함께 볼 도구가 없었습니다.",
+      answer: "말로 물으면 조회문을 만들고 검증한 뒤, 차트와 보고서까지 정리합니다. 계획, 조회, 분석, 시각화, 보고서를 전문 에이전트 다섯이 나눠 맡습니다. Windows 앱으로 만들었습니다.",
+      shots: ["에이전트 다섯이 차례로 일한 기록"],
+    },
+    "multi-agent": {
+      name: "Multi-AI Agent System",
+      line: "말로 시키는|그룹웨어 업무",
+      client: "",
+      role: "",
+      problem: "메일과 일정, 결재가 서로 다른 메뉴에 흩어져 있었습니다. 회의 하나를 잡는 데도 같은 일을 되풀이했습니다.",
+      answer: "말 한 줄이면 됩니다. 코드로 정한 규칙이 요청을 나눠 업무 에이전트 열에게 맡깁니다. 메일 발송처럼 되돌리기 어려운 일은 실행 직전에 멈추고 사람의 승인을 받습니다.",
+      shots: ["회의 가능한 시간을 찾아 주고 다음 할 일을 권하는 휴대폰 화면", "메일을 보낸 뒤 같은 일을 자동화할지 묻는 휴대폰 화면"],
+    },
+    "harness-monitor": {
+      name: "Harness Monitor",
+      line: "사내 AI 기능을|찾고 조합하는 곳",
+      client: "",
+      role: "",
+      problem: "62개가 넘는 AI 스킬을 손으로 관리하고, 프로젝트마다 맞는 조합을 찾아야 했습니다.",
+      answer: "필요한 일을 말로 적으면 맞는 스킬을 찾아 줍니다. 프로젝트를 분석하고, 어울리는 스킬을 고르고, 작업 공간을 만드는 세 단계를 이어서 처리합니다.",
+      shots: ["말로 적은 요청에 맞는 스킬을 찾은 화면"],
+    },
+    enms: {
+      name: "ENMS",
+      line: "공장 에너지를|3차원으로 살피는 화면",
+      client: "",
+      role: "",
+      problem: "공장이 에너지를 얼마나 쓰는지 바로 볼 수 없어, 낭비를 미리 알아차리기 어려웠습니다.",
+      answer: "센서 값을 모아 대시보드와 3차원 화면으로 보여 줍니다. 설비마다 전력 사용량과 탄소 배출량을 계산하고, 정해 둔 기준을 넘으면 알립니다.",
+      shots: ["공장 설비를 3차원으로 그린 화면"],
+    },
+    "meeting-assistant": {
+      name: "Meeting Assistant",
+      line: "녹음에서 요약까지|회의록 자동 작성",
+      client: "",
+      role: "",
+      problem: "회의록을 쓰는 데 시간이 오래 걸렸고, 누가 한 말인지 사람이 다시 받아 적어야 했습니다.",
+      answer: "녹음 파일을 올리면 말한 사람을 나누고, 글로 옮기고, 요약해 메일로 보냅니다. 올리기부터 전달까지 여섯 단계가 저절로 이어집니다.",
+      shots: ["회의 녹음을 올리고 요약을 맡기는 화면"],
+    },
+  },
+  /* LUNA 구성도. 화면을 실을 수 없어 구조만 그린다 */
+  luna: {
+    place: "Microsoft Teams",
+    name: "LUNA",
+    agents: ["요청 분류", "정책 안내", "설정 조회", "쿠폰 등록 단계", "대상 고객 조건"],
+    systems: ["Magento", "AEM", "Adobe Target"],
   },
   company: {
     vision: "가장 작은 팀이|가장 어려운 문제를 푸는,\nAI 네이티브 컴퍼니의|기준이 된다",
@@ -198,7 +320,9 @@ const ko = {
     mail: "메일 보내기",
     copy: "주소 복사",
     copied: "복사했습니다",
+    go: "문의하기",
   },
+  lost: { title: "찾는 페이지가|없습니다", body: "주소가 바뀌었거나|지워진 페이지입니다.", home: "홈으로 가기" },
   footer: {
     company: "주식회사 왑스",
     ceo: "대표 최현준",
@@ -211,23 +335,58 @@ const ko = {
 export type Copy = typeof ko;
 
 const en: Copy = {
+  meta: {
+    home: {
+      title: "WABS | With AI, Be Sustainable",
+      description:
+        "WABS is an AI transformation company. We build AI for manufacturing and research intelligence that grows. WABSTOA, the AI that works by your rules.",
+    },
+    wabstoa: {
+      title: "WABSTOA | WABS",
+      description: "WABSTOA, the AI that works by your rules. Before the AI acts, your company’s rules judge.",
+    },
+    novan: {
+      title: "Novan | WABS",
+      description: "We research Novan, digital intelligence that learns and grows beside people.",
+    },
+    work: { title: "Our work | WABS", description: "WABS’s own solutions, and projects carried out by WABS members." },
+    company: {
+      title: "Company | WABS",
+      description:
+        "To set the standard for the AI native company, where the smallest team solves the hardest problems.",
+    },
+    contact: {
+      title: "Contact | WABS",
+      description: "Tell us the problem you want to solve. Trial sites, research partners and what you can ask us to do.",
+    },
+    lost: { title: "Page not found | WABS", description: "The address may have changed, or the page was removed." },
+  },
   nav: {
     wabstoa: "WABSTOA",
     novan: "Novan",
-    way: "How we work",
-    work: "Our work",
+    work: "Work",
     company: "Company",
     contact: "Contact",
   },
+  menu: { skip: "Skip to content", name: "Menu", open: "Open the menu", close: "Close the menu" },
   loading: "Loading the scene",
   hero: {
     title: "With AI,\nBe Sustainable",
     lead: "WABS is an AI transformation company.|We build AI for manufacturing|and research intelligence that grows.",
-    mission: ["From one person’s day", "to companies ", "and society,", "sustainable", "with AI."],
+    mission: [["From one person’s day"], ["to companies"], ["and society,"], ["sustainable ", "with AI."]],
+  },
+  home: {
+    product: "Product",
+    research: "Research",
+    all: "See all",
+    about: "About the company",
+    previous: "Previous",
+    next: "Next",
   },
   wabstoa: {
     title: "Not as told.\nBy the rules.",
     name: "WABSTOA, the AI|that works by your rules",
+    line: "The AI that works by your rules",
     opening: "Before the AI acts,|your company’s rules judge.",
     steps: [
       {
@@ -321,6 +480,7 @@ const en: Copy = {
   novan: {
     title: "Novan",
     subtitle: "Digital intelligence\nthat learns and grows|beside people",
+    line: "Digital intelligence that learns|and grows beside people",
     difference: "Not|a bigger model.\nA different kind|of intelligence.",
     goals: "The four things|we are aiming for.",
     kinds: [
@@ -353,7 +513,6 @@ const en: Copy = {
   },
   feedev: {
     title: "FEEDEV",
-    fullName: "Feedback driven Development",
     body: "Press the screen|and comment on that very spot.\nOnly confirmed comments|shape the next version.",
     release: "Planned for|January to February 2027.",
     caption: "An illustration|of how it works.\nTry pressing it.",
@@ -378,59 +537,136 @@ const en: Copy = {
   work: {
     title: "Our work",
     lead: "Projects carried out|by WABS members.",
-    more: "See the full portfolio",
+    groups: { own: "Our own solutions", client: "Client projects" },
+    kinds: { own: "Our own solution", client: "Client project" },
+    back: "Our work",
+    previous: "Previous",
+    next: "Next",
+    services: "What you can ask us to do",
     site: "Open the site",
-    onRequest: "Now private,|on request",
-    caption: "Example data, Korean UI",
-    products: [
-      {
-        name: "CXP SaaS",
-        body: "Upload a shipment list|and get routes|and carbon emissions|in one report.",
-      },
-      { name: "DAGEN", body: "Makes realistic test data|for financial development." },
-    ],
-    projects: [
-      {
-        name: "LUNA",
-        body: "A multi-agent system|for overseas marketers",
-        client: "Global home|appliance company",
-        role: "Led design,|took part|in development",
-      },
-      {
-        name: "LAMDA",
-        body: "An analytics agent|that answers with reports",
-        client: "LG CNS",
-        role: "Developed and delivered",
-      },
-      {
-        name: "Multi-AI Agent System",
-        body: "Groupware tasks,|done by asking",
-        client: "",
-        role: "",
-      },
-      {
-        name: "Harness Monitor",
-        body: "One place to find and combine|a company’s AI functions",
-        client: "",
-        role: "",
-      },
-      { name: "ENMS", body: "Factory energy use,|shown in 3D", client: "", role: "" },
-      {
-        name: "Meeting Assistant",
-        body: "Minutes,|written automatically",
-        client: "",
-        role: "",
-      },
-    ],
+    onRequest: "Now private, on request",
+    facts: { kind: "Type", client: "Client", role: "Role", period: "Period", state: "Status" },
+    captions: {
+      example: "Example data, Korean UI",
+      diagram: "System diagram",
+      demo: "Part of a demo screen, Korean UI",
+    },
+  },
+  works: {
+    cxp: {
+      name: "CXP SaaS",
+      line: "Carbon emissions of transport routes,|in one report",
+      client: "",
+      role: "",
+      problem:
+        "Emissions were calculated by hand for every route. Once road, air and sea were mixed, it was hard to look at each leg.",
+      answer:
+        "Upload a shipment list (CSV) and the AI finds the routes and calculates emissions for each leg. Check them on a 3D globe, then download an Excel or PDF report.",
+      shots: [
+        "Air and sea transport routes drawn on a 3D globe",
+        "A report of distance and share by transport mode",
+      ],
+    },
+    dagen: {
+      name: "DAGEN",
+      line: "Realistic test data|for financial development",
+      client: "",
+      role: "",
+      problem:
+        "Regulations keep real financial data out of development. Data made one column at a time does not add up.",
+      answer:
+        "It follows a fictional person who opens an account, deposits and transfers. So transactions and balances agree. It supports five kinds of database and exports in four formats.",
+      shots: ["A table of synthetic data where one person’s transactions follow in order"],
+    },
+    feedev: {
+      name: "FEEDEV",
+      line: "Comments on the screen|decide the next version",
+      client: "",
+      role: "",
+      problem: "",
+      answer: "",
+      shots: [],
+    },
+    luna: {
+      name: "LUNA",
+      line: "A multi-agent system|for overseas marketers",
+      client: "Global home appliance company",
+      role: "Led design, took part in development",
+      problem:
+        "Registering a single coupon meant working through three systems in order. The settings were complex, so the work leaned on a few skilled people.",
+      answer:
+        "Marketers ask and delegate inside Microsoft Teams, which they already use. Five agents share policy answers, settings lookup and registration steps. What it cannot confirm, it says it cannot confirm.",
+      shots: [],
+    },
+    lamda: {
+      name: "LAMDA",
+      line: "An analytics agent|that answers with reports",
+      client: "LG CNS",
+      role: "Developed and delivered",
+      problem: "There was no tool to look at visit data and the usability of the actual site together.",
+      answer:
+        "Ask in plain words, and it writes and checks the query, then prepares charts and a report. Five specialist agents share planning, querying, analysis, visualization and reporting. It was built as a Windows app.",
+      shots: ["A record of five agents working in turn"],
+    },
+    "multi-agent": {
+      name: "Multi-AI Agent System",
+      line: "Groupware tasks,|done by asking",
+      client: "",
+      role: "",
+      problem:
+        "Mail, calendars and approvals sat in separate menus. Setting up a single meeting meant repeating the same steps.",
+      answer:
+        "One sentence is enough. Rules set in code split the request among ten task agents. Actions that are hard to undo, such as sending mail, stop just before running and wait for a person’s approval.",
+      shots: [
+        "A phone screen that finds free meeting times and suggests what to do next",
+        "A phone screen that sends an email, then asks whether to automate the same steps",
+      ],
+    },
+    "harness-monitor": {
+      name: "Harness Monitor",
+      line: "One place to find and combine|a company’s AI functions",
+      client: "",
+      role: "",
+      problem: "More than 62 AI skills were managed by hand, and each project needed its own combination.",
+      answer:
+        "Describe the task and it finds the matching skills. It analyzes the project, picks the skills that fit and creates the workspace, in three connected steps.",
+      shots: ["Skills found from a request in plain words"],
+    },
+    enms: {
+      name: "ENMS",
+      line: "Factory energy use,|shown in 3D",
+      client: "",
+      role: "",
+      problem: "The plant could not see its energy use right away, so waste was hard to notice early.",
+      answer:
+        "It gathers sensor readings into dashboards and a 3D view. It calculates power use and carbon emissions for each machine, and alerts when a set limit is passed.",
+      shots: ["Equipment in the plant, drawn in 3D"],
+    },
+    "meeting-assistant": {
+      name: "Meeting Assistant",
+      line: "From recording to summary,|minutes written automatically",
+      client: "",
+      role: "",
+      problem: "Minutes took a long time to write, and someone had to transcribe again who said what.",
+      answer:
+        "Upload a recording and it separates the speakers, transcribes, summarizes and sends the minutes by email. Six steps run on their own, from upload to delivery.",
+      shots: ["A screen for uploading a recording and asking for a summary"],
+    },
+  },
+  luna: {
+    place: "Microsoft Teams",
+    name: "LUNA",
+    agents: ["Request sorting", "Policy answers", "Settings lookup", "Coupon steps", "Audience rules"],
+    systems: ["Magento", "AEM", "Adobe Target"],
   },
   company: {
     vision: "To set the standard|for the AI native company,\nwhere the smallest team|solves the hardest problems",
     good: "For the common good,|we hold to four things.",
     values: [
-      { name: "Problem", alias: "문제", body: "The problem|comes first" },
-      { name: "Completion", alias: "완성", body: "We finish|what we start" },
-      { name: "Big Bowl", alias: "큰 그릇", body: "We hold more|than our field" },
-      { name: "Sustain", alias: "지속", body: "We make it last" },
+      { name: "Problem", alias: "", body: "The problem|comes first" },
+      { name: "Completion", alias: "", body: "We finish|what we start" },
+      { name: "Big Bowl", alias: "", body: "We hold more|than our field" },
+      { name: "Sustain", alias: "", body: "We make it last" },
     ],
     nameTitle: "What the name|WABS means",
     names: [
@@ -441,7 +677,7 @@ const en: Copy = {
     ceo: {
       name: "Hyunjun Choi",
       role: "CEO",
-      intro: "13 years in IT,|working with AI since 2017.\nResearch, business|and teaching,|side by side.",
+      intro: "13 years in IT,|working with AI since 2017.\nResearch, business and teaching,|side by side.",
       more: "Background and teaching",
       background: [
         "BS in Earth and|environmental science",
@@ -480,6 +716,12 @@ const en: Copy = {
     mail: "Send an email",
     copy: "Copy address",
     copied: "Copied",
+    go: "Contact us",
+  },
+  lost: {
+    title: "This page|does not exist",
+    body: "The address may have changed,|or the page was removed.",
+    home: "Go to the home page",
   },
   footer: {
     company: "WABS Inc.",

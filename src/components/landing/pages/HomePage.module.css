@@ -1,0 +1,141 @@
+.story {
+  height: 420vh;
+}
+
+/* 장면 위의 글. 한 번에 한 묶음만 보인다 */
+.beat {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: var(--pad);
+  width: min(41vw, 680px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%);
+  transition: opacity 0.45s, visibility 0.45s;
+}
+
+.beat[data-on] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.title {
+  font-size: var(--t-scene);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.beat p {
+  margin-top: 28px;
+}
+
+.mission {
+  font-size: var(--t-big);
+  letter-spacing: -0.045em;
+  line-height: 1.22;
+  white-space: nowrap;
+}
+
+/* 영어는 줄이 길어 낮춘다. 글 덩어리의 너비가 한국어와 같아져 그릇에 닿지 않는다 */
+:lang(en) .mission {
+  font-size: var(--t-head);
+}
+
+.mission span {
+  opacity: 0.18;
+  transition: opacity 1s;
+}
+
+.mission span[data-on] {
+  opacity: 1;
+}
+
+.loading {
+  position: absolute;
+  z-index: 3;
+  bottom: 40px;
+  left: var(--pad);
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: 58fr 42fr;
+  gap: 24px;
+  padding: 11vh var(--pad) 0;
+}
+
+main > .vision {
+  display: grid;
+  justify-items: start;
+  gap: 36px;
+  padding: clamp(84px, 9vw, 150px) var(--pad) var(--shore);
+  background: var(--cel);
+}
+
+@media (max-width: 900px) and (min-height: 501px), (max-aspect-ratio: 11/10) {
+  .beat {
+    top: 84px;
+    right: var(--pad);
+    width: auto;
+    transform: none;
+  }
+
+  .title {
+    font-size: min(12vw, 74px);
+  }
+
+  .beat p {
+    margin-top: 16px;
+    font-size: clamp(16px, 2.4vw, 20px);
+  }
+
+  .mission {
+    font-size: min(9.8vw, 60px);
+  }
+
+  :lang(en) .mission {
+    font-size: min(8.8vw, 56px);
+  }
+
+  .doors {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  /* 그릇과 바닥글이 합쳐 한 화면이 된다. 문장과 메일, 그릇, 회사 정보가 한눈에 들어온다 */
+  .closing {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .closing > [data-stage] {
+    position: relative;
+    flex: 1 0 500px;
+    height: auto;
+  }
+}
+
+/* 낮은 화면: 글은 알약 아래 남은 자리의 가운데에 선다.
+   맨 끝에서는 바닥글이 그릇 위로 올라오므로, 문장과 메일이 덮이지 않게 위로 붙인다 */
+@media (max-height: 500px) and (min-aspect-ratio: 11/10) {
+  .beat {
+    top: calc(50% + 22px);
+    width: 43vw;
+  }
+
+  .beat p {
+    margin-top: 14px;
+  }
+
+  .closing [data-words] {
+    top: clamp(66px, 20vh, 84px);
+    gap: 8px;
+    transform: none;
+  }
+}

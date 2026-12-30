@@ -1,0 +1,23 @@
+/* 그릇이 화면에 머무는 동안 다음 물이 그 위로 차오른다 */
+.first {
+  height: 122vh;
+}
+
+.ways {
+  padding: clamp(40px, 4vw, 70px) var(--pad) var(--shore);
+}
+
+.ways > div {
+  padding: clamp(36px, 3.6vw, 60px) 0;
+}
+
+.services {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+}
+
+@media (max-width: 480px) {
+  .services {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

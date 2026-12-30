@@ -1,0 +1,106 @@
+.footer {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 26px var(--pad) 32px;
+  background: var(--dk);
+  font-size: var(--t-small);
+}
+
+/* 그릇 장면 위로 올라올 때 그릇의 그림자와 바닥이 한 면으로 이어지게 한다 */
+[data-stage] + .footer::before {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 16vh;
+  background: linear-gradient(to top, var(--dk), transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.links, .links ul, .lang {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.links {
+  justify-content: space-between;
+  gap: 0 24px;
+}
+
+.links a, .lang button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font-weight: var(--w-label);
+  text-decoration: none;
+}
+
+.links ul {
+  gap: 0 26px;
+}
+
+.lang button {
+  padding: 0 10px;
+}
+
+.lang button:last-child {
+  margin-right: -10px;
+}
+
+.links a:hover, .lang button:hover, .lang button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.company {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  color: var(--soft);
+}
+
+.company b {
+  color: var(--ink);
+  font-weight: var(--w-title);
+}
+
+@media (max-width: 900px) and (min-height: 501px), (max-width: 900px) and (max-aspect-ratio: 11/10) {
+  .links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lang {
+    margin-left: -10px;
+  }
+}
+
+/* 휴대폰을 눕힌 낮은 화면: 홈의 맨 끝에서 그릇 옆의 글을 덮지 않게 낮춘다 */
+@media (max-height: 500px) and (min-aspect-ratio: 11/10) {
+  .footer {
+    gap: 0;
+    padding: 4px var(--pad) 10px;
+  }
+
+  .company {
+    gap: 0 18px;
+    font-size: 13px;
+  }
+
+  [data-stage] + .footer::before {
+    height: 12px;
+  }
+}
+
+/* 휴대폰에서는 다섯 이름이 한 줄에 고르게 선다 */
+@media (max-width: 480px) {
+  .links ul {
+    justify-content: space-between;
+    column-gap: 8px;
+  }
+}

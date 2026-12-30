@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useCopy } from "./language";
 import { plain } from "./Phrase";
+import s from "./Film.module.css";
 
 type FilmName = "wabstoa" | "novan";
 
@@ -37,11 +38,11 @@ export function FilmProvider({ children }: { children: ReactNode }) {
       {children}
       <dialog
         ref={dialog}
-        className="film"
+        className={s.film}
         onClose={() => setFilm(null)}
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
       >
-        <button className="x" aria-label={copy.wabstoa.close} onClick={() => dialog.current?.close()}>
+        <button className={s.close} aria-label={copy.wabstoa.close} onClick={() => dialog.current?.close()}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 5 19 19M19 5 5 19" stroke="currentColor" strokeWidth="2" />
           </svg>

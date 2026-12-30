@@ -3,8 +3,9 @@
    2) 빛: 점마다 시선이 수면에서 꺾여 그릇 바닥에 닿는 곳을 구하고, 지나온 길이만큼 물빛을 입힌다.
       반사는 장면에 놓인 조명을 그대로 비춘다
    빈 그릇과 그릇 바깥은 Blender로 미리 그린 그림이다. 카메라와 조명 값도 그 장면에서 가져온다 */
-import { createPlate, createTexture, onResize, onRestore } from "./gl";
+import { createPlate, createTexture, onResize, onRestore, openContext } from "./gl";
 import { clamp, type Vec2, type Vec3, type Vec4 } from "./math";
+import { crop, EDGE_GLSL, WHOLE } from "./window";
 
 /** Blender 장면의 카메라(cam, D, M), 물이 닿는 반지름과 높이(r0, z0), 조명 셋의 자리와 색(l) */
 const SCENE = {
@@ -29,14 +30,14 @@ const N = 144;
 const HALF = 0.8;
 const CELL = (2 * HALF) / N;
 const GRAVITY = 8.6;
-const IMAGE_ASPECT = 16 / 9;
 
 /** 그릇 안쪽 면의 높이 */
 const wall = (r: number) => 0.46 * Math.max(0, r - 0.1) ** 1.75;
 
 const FRAGMENT = `#version 300 es
 precision highp float;in vec2 p;out vec4 o;
-uniform sampler2D W,E,N;uniform vec4 R,C,V;uniform vec3 bg,cam,D0,DU,DV;uniform vec4 M0,M1,M3;uniform float on,vb,z0,r0,L;uniform vec3 lp[3],lx[3],ly[3],lc[3];
+uniform sampler2D W,E,N;uniform vec4 R,C;uniform vec2 V;uniform vec3 bg,cam,D0,DU,DV;uniform vec4 M0,M1,M3;uniform float on,z0,r0,L;uniform vec3 lp[3],lx[3],ly[3],lc[3];
+${EDGE_GLSL}
 float zf(float r){return .46*pow(max(r-.10,0.),1.75);}
 float sl(float r){return .805*pow(max(r-.10,0.),.75);}
 vec2 pj(vec3 q){vec4 h=vec4(q,1.);return vec2(dot(M0,h),dot(M1,h))/dot(M3,h)*.5+.5;}
@@ -65,8 +66,7 @@ void main(){vec2 q=(p-R.xy)/(R.zw-R.xy),uv=C.xy+(q-.5)*C.zw;vec3 d=normalize(D0+
    col=mix(col,e,F);col+=vec3(.55,.75,.72)*.10*exp(-ds/.004)*(1.-smoothstep(0.,.9,n.z-.2));c=mix(c,sr(col),wet);}
  }
  c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
- c=mix(c,bg,V.x*smoothstep(.56,.06,p.x));c=mix(c,bg,V.y*smoothstep(.84,1.,p.y));c=mix(c,bg,vb*smoothstep(.30,.0,p.y));
- float m=V.w>0.?smoothstep(R.w,R.w-V.w,p.y):1.;if(R.x>0.)m*=smoothstep(R.x,R.x+.2,p.x)*smoothstep(R.y,R.y+.12,p.y);o=vec4(mix(bg,c,m*on),1.);}`;
+ c=mix(c,bg,V.x*smoothstep(.56,.06,p.x));c=mix(c,bg,V.y*smoothstep(.84,1.,p.y));o=vec4(mix(bg,c,edge(p,R)*on),1.);}`;
 
 /** 그릇에 담긴 물의 높이를 셈한다 */
 function createWater() {
@@ -195,7 +195,8 @@ export interface Bowl {
   focus: number;
   /** 바탕색으로 덮는 정도: 왼쪽, 위 */
   veil: Vec2;
-  win: Vec4 | null;
+  /** 그림을 놓을 창(window.ts) */
+  win: Vec4;
   drop(x: number, y: number, amount: number): void;
   tick(dt: number): void;
 }
@@ -210,8 +211,8 @@ interface BowlOptions {
 
 export function createBowl(canvas: HTMLCanvasElement, options: BowlOptions): Bowl {
   const { images, background, still, signal } = options;
-  const me: Bowl = { focus: 0.5, veil: [0, 0], win: null, drop: () => {}, tick: () => {} };
-  const gl = canvas.getContext("webgl2", { antialias: false });
+  const me: Bowl = { focus: 0.5, veil: [0, 0], win: WHOLE, drop: () => {}, tick: () => {} };
+  const gl = openContext(canvas, signal, { antialias: false });
   if (!gl) return me;
 
   let water: ReturnType<typeof createWater> | null = null;
@@ -249,6 +250,7 @@ export function createBowl(canvas: HTMLCanvasElement, options: BowlOptions): Bow
         const response = await fetch(src, { signal });
         if (!response.ok) throw new Error(`그릇 그림을 받지 못했습니다: ${src} ${response.status}`);
         const bitmap = await createImageBitmap(await response.blob());
+        if (signal.aborted) return bitmap.close();
         gl.activeTexture(gl.TEXTURE0 + slot);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bitmap);
         bitmap.close();
@@ -278,19 +280,12 @@ export function createBowl(canvas: HTMLCanvasElement, options: BowlOptions): Bow
     gl.viewport(0, 0, canvas.width, canvas.height);
   });
 
-  /** 그림을 놓을 창과, 그림에서 보일 부분 */
-  const view = (): [Vec4, Vec4] => {
-    const R: Vec4 = me.win || [0, 0, 1, 1];
-    const windowAspect = (aspect * (R[2] - R[0])) / (R[3] - R[1]);
-    const vh = Math.min(1, IMAGE_ASPECT / windowAspect);
-    const vw = (vh * windowAspect) / IMAGE_ASPECT;
-    return [R, [clamp(me.focus, vw / 2, 1 - vw / 2), 0.5, vw, vh]];
-  };
   /** 화면의 한 점이 수면의 어디인지 */
   const hit = (e: PointerEvent): Vec2 | null => {
     if (!ready) return null;
     const box = canvas.getBoundingClientRect();
-    const [R, C] = view();
+    const R = me.win;
+    const C = crop(R, aspect, me.focus);
     const x = ((e.clientX - box.left) / width - R[0]) / (R[2] - R[0]);
     const y = (1 - (e.clientY - box.top) / height - R[1]) / (R[3] - R[1]);
     const a = C[0] + (x - 0.5) * C[2];
@@ -362,11 +357,9 @@ export function createBowl(canvas: HTMLCanvasElement, options: BowlOptions): Bow
       for (let i = 0; i < n; i++) water.step(dt / n, ax, ay);
       paint();
     }
-    const [R, C] = view();
-    gl.uniform4fv(u("R"), R);
-    gl.uniform4fv(u("C"), C);
-    gl.uniform4f(u("V"), me.veil[0], me.veil[1], 0, me.win ? 0.14 : 0);
-    gl.uniform1f(u("vb"), 0);
+    gl.uniform4fv(u("R"), me.win);
+    gl.uniform4fv(u("C"), crop(me.win, aspect, me.focus));
+    gl.uniform2fv(u("V"), me.veil);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   return me;

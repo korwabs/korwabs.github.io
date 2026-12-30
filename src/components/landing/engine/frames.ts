@@ -1,6 +1,53 @@
-/* 장면 묶음(scripts/pack-landing-frames.mjs가 만든다)을 앞에서부터 읽는다.
-   다 받을 때까지 기다리지 않고, 도착한 그림을 바로 넘긴다 */
-export async function streamFrames(
+/* 장면 묶음(scripts/pack-landing-frames.mjs가 만든다)을 받는다.
+   다 받은 묶음은 페이지를 떠나도 들고 있어, 돌아왔을 때 바로 이어서 그린다 */
+
+/** 앞에서부터 도착하는 대로 frames에 채워진다 */
+export interface Roll {
+  frames: Blob[];
+  failed: boolean;
+}
+
+interface Request extends Roll {
+  users: number;
+  done: boolean;
+  stop: AbortController;
+}
+
+const rolls = new Map<string, Request>();
+
+/** 묶음을 받기 시작한다. 쓰는 곳이 모두 떠나면(signal) 덜 받은 요청은 멈춘다 */
+export function openRoll(url: string, signal: AbortSignal): Roll {
+  let roll = rolls.get(url);
+  if (!roll) {
+    const fresh: Request = { frames: [], failed: false, users: 0, done: false, stop: new AbortController() };
+    const forget = () => rolls.get(url) === fresh && rolls.delete(url);
+    streamFrames(url, fresh.stop.signal, (i, frame) => (fresh.frames[i] = frame))
+      .then(() => (fresh.done = true))
+      .catch((error) => {
+        forget();
+        if (fresh.stop.signal.aborted) return;
+        console.error(error);
+        fresh.failed = true;
+      });
+    fresh.stop.signal.addEventListener("abort", forget);
+    rolls.set(url, fresh);
+    roll = fresh;
+  }
+  const mine = roll;
+  mine.users++;
+  signal.addEventListener("abort", () => --mine.users === 0 && !mine.done && mine.stop.abort(), { once: true });
+  return mine;
+}
+
+/** 곧 갈 것 같은 페이지의 묶음을 미리 받는다. 가지 않으면 잠시 뒤 멈춘다 */
+export function warmRoll(url: string) {
+  const wait = new AbortController();
+  openRoll(url, wait.signal);
+  setTimeout(() => wait.abort(), 6000);
+}
+
+/** 묶음을 읽으며 그림을 하나씩 넘긴다. 다 받을 때까지 기다리지 않는다 */
+async function streamFrames(
   url: string,
   signal: AbortSignal,
   onFrame: (index: number, frame: Blob) => void,

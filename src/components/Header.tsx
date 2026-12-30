@@ -25,15 +25,14 @@ const Header = () => {
     };
   }, []);
 
-  // R&D 페이지의 머리. 이름과 자리는 랜딩의 메뉴(components/landing/copy.ts의 nav)와 같다
+  // R&D 페이지의 머리. 이름과 차례는 새 페이지들의 메뉴(components/landing/copy.ts의 nav)와 같다
   const navItems = [
-    { name: "WABSTOA", href: "/#wabstoa" },
-    { name: "Novan", href: "/#novan" },
-    { name: "일하는 방식", href: "/#way" },
-    { name: "해 온 일", href: "/#work" },
-    { name: "회사", href: "/#company" },
+    { name: "WABSTOA", href: "/wabstoa/" },
+    { name: "Novan", href: "/novan/" },
+    { name: "해 온 일", href: "/work/" },
+    { name: "회사", href: "/company/" },
     { name: "R&D", href: "/research/" },
-    { name: "문의", href: "/#contact" },
+    { name: "문의", href: "/contact/" },
   ];
 
   return (

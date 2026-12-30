@@ -1,0 +1,95 @@
+.row {
+  padding: var(--space) 0 clamp(72px, 7vw, 120px);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 var(--pad);
+}
+
+.all {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: var(--w-label);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+
+.turn {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.turn button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cel);
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.turn button:hover:not(:disabled) {
+  background: var(--deep);
+  color: var(--bg);
+}
+
+.turn button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.turn svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.row ul {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  margin-top: 24px;
+  padding: 6px var(--pad);
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--pad);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.row ul::-webkit-scrollbar {
+  display: none;
+}
+
+.row li {
+  flex: 0 0 292px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 900px) {
+  .turn {
+    display: none;
+  }
+
+  .all {
+    margin-left: auto;
+  }
+
+  .row ul {
+    gap: 16px;
+  }
+
+  .row li {
+    flex-basis: min(292px, 72vw);
+  }
+}

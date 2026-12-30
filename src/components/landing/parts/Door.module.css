@@ -1,0 +1,61 @@
+.door {
+  display: block;
+  text-decoration: none;
+}
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  height: min(56vh, 604px);
+  border-radius: var(--r);
+  background: var(--dk);
+}
+
+.scene img, .scene video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene video {
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+
+.scene video[data-on] {
+  opacity: 1;
+  transition: none;
+}
+
+.name {
+  margin-top: 18px;
+}
+
+.name small {
+  margin-left: 6px;
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.door p {
+  color: var(--soft);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+}
+
+.door:hover .name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+@media (max-width: 900px) and (min-height: 501px), (max-aspect-ratio: 11/10) {
+  .scene {
+    height: auto;
+    aspect-ratio: 1.46;
+  }
+}

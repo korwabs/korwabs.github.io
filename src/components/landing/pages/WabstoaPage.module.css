@@ -1,0 +1,325 @@
+.gate {
+  height: 500vh;
+}
+
+/* 물길은 화면 위쪽을 지난다. 이름은 왼쪽 위에, 바뀌는 글은 왼쪽 아래에 선다 */
+.script {
+  position: absolute;
+  z-index: 2;
+  inset: 15vh var(--pad) 8vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: start;
+}
+
+.name {
+  font-size: var(--t-sub);
+  letter-spacing: -0.025em;
+}
+
+.beat {
+  grid-area: 2 / 1;
+  align-self: end;
+  display: grid;
+  gap: 18px;
+  width: min(47vw, 720px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s, visibility 0.45s;
+}
+
+.beat[data-on] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.steps {
+  display: grid;
+  align-items: end;
+}
+
+/* 앞 문장이 비켜난 뒤에 다음 문장이 들어온다. 둘이 겹쳐 읽히지 않는다 */
+.steps > div {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.14s, visibility 0s 0.14s;
+}
+
+.steps > div[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s 0.14s, visibility 0s 0.14s;
+}
+
+.steps h3 {
+  letter-spacing: -0.04em;
+}
+
+.steps p {
+  font-size: var(--t-lead);
+}
+
+.steps h3 + p {
+  max-width: 27em;
+  margin-top: 10px;
+  color: var(--soft);
+}
+
+.steps p:first-child {
+  margin-bottom: 4px;
+  font-weight: var(--w-title);
+}
+
+.stop {
+  color: var(--stop);
+}
+
+.wait {
+  color: var(--wait);
+}
+
+.go {
+  color: var(--go);
+}
+
+/* 단추가 바뀌거나 사라져도 아래 글이 움직이지 않게 한 줄을 잡아 둔다 */
+.buttons {
+  min-height: 52px;
+}
+
+.tag {
+  position: absolute;
+  z-index: 2;
+  top: 22%;
+  left: 62.5%;
+  font-size: var(--t-small);
+  font-weight: var(--w-label);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.tag[data-on] {
+  opacity: 1;
+}
+
+.loading {
+  position: absolute;
+  z-index: 3;
+  right: var(--pad);
+  bottom: 40px;
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+/* 실제 제품 화면. 원본 패널의 경계에 맞춰 잘랐고, 두 배 밀도를 넘겨 늘리지 않는다 */
+.screen {
+  padding: clamp(8px, 0.9vw, 14px);
+  border-radius: var(--r-in);
+  background: #f6f7f9;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: clamp(36px, 3.6vw, 60px);
+}
+
+.timeline::before {
+  position: absolute;
+  top: 9px;
+  right: calc(20% - 12px);
+  left: 10px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--cel);
+  content: "";
+}
+
+.timeline li {
+  position: relative;
+  padding: 36px 18px 0 0;
+}
+
+.timeline li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--gla);
+  box-shadow: 0 0 0 7px var(--por);
+  content: "";
+}
+
+.timeline time {
+  display: block;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline li:nth-child(2)::before {
+  background: var(--stop);
+}
+
+.timeline li:nth-child(4)::before {
+  background: #d59a2b;
+}
+
+.timeline li:nth-child(2) p {
+  color: var(--stop);
+}
+
+.timeline li:nth-child(4) p {
+  color: var(--wait);
+}
+
+.pair {
+  row-gap: 64px;
+}
+
+.pair > div {
+  gap: 32px;
+  justify-items: stretch;
+}
+
+.words {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 30px 20px;
+}
+
+.words dt {
+  color: var(--soft);
+}
+
+.band {
+  margin-top: var(--space);
+  padding: clamp(64px, 6.4vw, 110px) var(--pad);
+  background: var(--cel);
+}
+
+.band :global(.claim) {
+  gap: 36px;
+}
+
+.bowls {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: var(--dk);
+}
+
+.bowls img {
+  width: 100%;
+  height: auto;
+}
+
+/* 이름표는 그림 속 그릇 셋의 한가운데에 맞춘다 */
+.bowls span {
+  position: absolute;
+  bottom: 7%;
+  font-size: var(--t-small);
+  font-weight: var(--w-title);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.bowls span:nth-of-type(1) {
+  left: 11.7%;
+}
+
+.bowls span:nth-of-type(2) {
+  left: 39.1%;
+}
+
+.bowls span:nth-of-type(3) {
+  left: 75.6%;
+}
+
+@media (max-width: 900px) and (min-height: 501px), (max-aspect-ratio: 11/10) {
+  .script {
+    inset: 78px var(--pad) 18px;
+    gap: 16px;
+  }
+
+  .beat {
+    grid-template-rows: auto auto 1fr;
+    align-self: stretch;
+    width: auto;
+  }
+
+  /* 출처는 그림의 설명처럼 물길 아래 어두운 자리에 둔다. 글 밑에 이으면 물길 위에 놓인다 */
+  .source {
+    align-self: end;
+  }
+
+  .steps {
+    align-items: start;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .timeline::before {
+    top: 8px;
+    right: auto;
+    bottom: 16px;
+    left: 9px;
+    width: 3px;
+    height: auto;
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: 4.4em 1fr;
+    align-items: baseline;
+    padding: 0 0 0 42px;
+  }
+
+  .timeline li::before {
+    top: 5px;
+  }
+}
+
+/* 휴대폰을 눕힌 낮은 화면: 이름은 알약 바로 아래에, 바뀌는 글은 촘촘히 모아 물길 아래에 둔다 */
+@media (max-height: 500px) and (min-aspect-ratio: 11/10) {
+  .script {
+    inset: 72px var(--pad) 16px;
+  }
+
+  .name {
+    font-size: clamp(15px, 2.2vw, 18px);
+  }
+
+  .beat {
+    gap: 10px;
+  }
+
+  .steps h3 + p {
+    margin-top: 2px;
+  }
+
+  .steps p:first-child {
+    margin-bottom: 0;
+  }
+
+  .buttons {
+    min-height: 44px;
+  }
+
+  .bowls span {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 620px) {
+  .bowls span {
+    font-size: 13px;
+  }
+}

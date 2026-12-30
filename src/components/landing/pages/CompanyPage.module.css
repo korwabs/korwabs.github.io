@@ -1,0 +1,140 @@
+main > .vision {
+  display: grid;
+  align-content: end;
+  min-height: 58vh;
+  padding: 140px var(--pad) clamp(56px, 5.6vw, 96px);
+  background: var(--cel);
+}
+
+.vision h1 {
+  font-size: var(--t-scene);
+  letter-spacing: -0.045em;
+  line-height: 1.22;
+}
+
+:lang(en) .vision h1 {
+  font-size: var(--t-big);
+}
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 24px;
+  margin-top: clamp(28px, 2.6vw, 44px);
+}
+
+.values li {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+}
+
+.values h3 {
+  letter-spacing: -0.04em;
+}
+
+/* 영어 낱말은 길어서 한 단계 낮춘다 */
+:lang(en) .values h3 {
+  font-size: var(--t-head);
+}
+
+.values li > span {
+  margin-top: 6px;
+  color: var(--gla);
+  font-weight: var(--w-label);
+}
+
+.values p {
+  color: var(--soft);
+}
+
+.values p:first-of-type {
+  margin-top: 2px;
+}
+
+.suite {
+  margin-top: 26px;
+  color: var(--soft);
+}
+
+.photo {
+  justify-self: start;
+  width: min(280px, 64vw);
+  height: auto;
+  border-radius: var(--r);
+}
+
+.name small {
+  margin-left: 8px;
+  color: var(--soft);
+  font-size: var(--t-body);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.intro {
+  margin-top: 14px;
+}
+
+.more {
+  margin-top: 12px;
+}
+
+.more summary {
+  width: max-content;
+  padding: 8px 0;
+  font-weight: var(--w-label);
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more ul {
+  display: grid;
+  gap: 2px;
+  margin: 10px 0 16px;
+  color: var(--soft);
+}
+
+.more dl > div {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+
+.more dt {
+  color: var(--soft);
+}
+
+.joining {
+  margin-top: 44px;
+}
+
+.joining p {
+  margin-top: 8px;
+  color: var(--soft);
+}
+
+@media (max-width: 900px) and (min-height: 501px), (max-aspect-ratio: 11/10) {
+  main > .vision {
+    min-height: 0;
+    padding-top: 128px;
+  }
+
+  .vision h1 {
+    font-size: var(--t-big);
+  }
+
+  .values {
+    grid-template-columns: 1fr 1fr;
+  }
+}

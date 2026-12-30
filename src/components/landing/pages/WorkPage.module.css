@@ -1,0 +1,103 @@
+.page {
+  padding: 138px var(--pad) var(--shore);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 32px;
+}
+
+/* 묶음 이름은 왼쪽에, 그림은 세 칸에. 큰 그림은 카드 두 장의 폭이다 */
+.group {
+  --gap: 24px;
+
+  display: grid;
+  grid-template-columns: minmax(136px, 1fr) minmax(0, 1108px);
+  gap: 16px 36px;
+  margin-top: clamp(48px, 4.6vw, 76px);
+}
+
+.group > h2 {
+  font-size: var(--t-body);
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.group ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px var(--gap);
+}
+
+.product {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: end;
+  text-decoration: none;
+}
+
+.product picture {
+  grid-column: span 2;
+}
+
+.product img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r);
+  background: var(--dk);
+}
+
+.product h3 {
+  font-size: var(--t-head);
+  letter-spacing: -0.04em;
+}
+
+.product p {
+  color: var(--soft);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+}
+
+.product:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+@media (max-width: 1160px) {
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) and (min-height: 501px), (max-aspect-ratio: 11/10) {
+  .page {
+    padding-top: 112px;
+  }
+
+  .group {
+    --gap: 18px;
+  }
+
+  .group ul {
+    row-gap: 34px;
+  }
+}
+
+/* 세 칸이 어려운 폭에서는 한 칸. 두 칸으로 두면 묶음마다 빈자리가 생긴다 */
+@media (max-width: 700px) and (min-height: 501px), (max-width: 700px) and (max-aspect-ratio: 11/10) {
+  .group ul, .product {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product {
+    gap: 14px;
+  }
+
+  .product picture {
+    grid-column: auto;
+  }
+}

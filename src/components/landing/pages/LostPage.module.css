@@ -1,0 +1,12 @@
+.lost {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 18px;
+  min-height: 80vh;
+  padding: 120px var(--pad) 60px;
+}
+
+.lost a {
+  margin-top: 18px;
+}
